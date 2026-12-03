@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { formatWeight } from '../core/graph';
 import type { Graph } from '../core/types';
 
@@ -168,6 +168,8 @@ type Marker = (typeof MARKERS)[number];
 export function GraphCanvas(props: Props) {
   const { graph, pos, r, fontSize, hl } = props;
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  // Icons that failed to load; those nodes fall back to showing their id.
+  const [brokenIcons, setBrokenIcons] = useState<ReadonlySet<string>>(() => new Set());
   const marker = (m: Marker) => `url(#${uid}-${m})`;
   const arrow = Math.max(8, r * 0.55);
 
@@ -239,6 +241,10 @@ export function GraphCanvas(props: Props) {
             <path d="M0,0 L10,5 L0,10 z" className={`arrow arrow-${m}`} />
           </marker>
         ))}
+        {/* Crops node icons to a circle (in each image's own box). */}
+        <clipPath id={`${uid}-icon`} clipPathUnits="objectBoundingBox">
+          <circle cx="0.5" cy="0.5" r="0.5" />
+        </clipPath>
       </defs>
 
       {/* Ghosts of removed edges */}
@@ -323,11 +329,29 @@ export function GraphCanvas(props: Props) {
           .filter(Boolean)
           .join(' ');
         const idSize = n.id.length > 2 ? fontSize * 0.85 : fontSize * 1.1;
+        const icon = n.icon && !brokenIcons.has(n.icon) ? n.icon : null;
         return (
           <g key={n.id} className={cls} transform={`translate(${p.x},${p.y})`} onClick={() => props.onNodeClick(i)}>
             <title>{n.label && n.label !== n.id ? `${n.label} (${n.id})` : n.id}</title>
             <circle r={r} />
-            <text className="node-id" dy="0.35em" style={{ fontSize: idSize }}>{n.id}</text>
+            {icon ? (
+              <>
+                <image
+                  href={icon}
+                  x={-r}
+                  y={-r}
+                  width={2 * r}
+                  height={2 * r}
+                  preserveAspectRatio="xMidYMid slice"
+                  clipPath={`url(#${uid}-icon)`}
+                  onError={() => setBrokenIcons((s) => new Set(s).add(icon))}
+                />
+                {/* Ring on top of the image, so highlights (i, j, k, path ends) still show. */}
+                <circle className="node-ring" r={r} />
+              </>
+            ) : (
+              <text className="node-id" dy="0.35em" style={{ fontSize: idSize }}>{n.id}</text>
+            )}
             {hl.k === i && (
               // Small "k" badge on the node's upper-right, clear of the node's own label.
               <g transform={`translate(${r * 0.78},${-r * 0.78})`}>

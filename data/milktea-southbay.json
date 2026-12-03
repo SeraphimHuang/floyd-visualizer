@@ -1,0 +1,39 @@
+{
+  "name": "South Bay milk tea tour (7 stops)",
+  "description": "A Midwest student lands at SJC and wants every milk tea shop: from any shop, what is the fastest way to any other? Driving minutes are ESTIMATED from the map.",
+  "directed": false,
+  "units": "min",
+  "nodes": [
+    { "id": "SJC", "label": "SJC Airport",                       "lat": 37.3633, "lng": -121.9293, "x": 9.7,  "y": 6.7 },
+    { "id": "HT",  "icon": "logos/heytea.png",   "label": "HEYTEA (Valley Fair, Santa Clara)", "lat": 37.3253, "lng": -121.9448, "x": 9.6,  "y": 11.6 },
+    { "id": "CH",  "icon": "logos/charlies.png", "label": "Charlie's Tea (Cupertino Village)", "lat": 37.3355, "lng": -122.0154, "x": 1.8,  "y": 9.2 },
+    { "id": "ML",  "icon": "logos/molly.png",    "label": "Molly Tea (Cupertino)",             "lat": 37.3228, "lng": -122.0069, "x": 3.4,  "y": 12.6 },
+    { "id": "MT",  "icon": "logos/moontea.png",  "label": "Moon Tea (Sunnyvale)",              "lat": 37.3710, "lng": -122.0407, "x": 0.8,  "y": 5.9 },
+    { "id": "UM",  "icon": "logos/ume.png",      "label": "Ume Tea (Milpitas)",                "lat": 37.4237, "lng": -121.9179, "x": 10.6, "y": 0.6 },
+    { "id": "TP",  "icon": "logos/tptea.png",    "label": "TP Tea (Oakridge, San Jose)",       "lat": 37.2525, "lng": -121.8630, "x": 15.0, "y": 17.7 }
+  ],
+  "edges": [
+    { "from": "SJC", "to": "UM", "weight": 12 },
+    { "from": "SJC", "to": "HT", "weight": 10 },
+    { "from": "SJC", "to": "MT", "weight": 17 },
+    { "from": "HT",  "to": "ML", "weight": 11 },
+    { "from": "HT",  "to": "TP", "weight": 18 },
+    { "from": "CH",  "to": "ML", "weight": 5 },
+    { "from": "CH",  "to": "MT", "weight": 9 },
+    { "from": "UM",  "to": "MT", "weight": 18 },
+    { "from": "UM",  "to": "TP", "weight": 25 },
+    { "from": "ML",  "to": "TP", "weight": 20 }
+  ],
+  "scenarios": [
+    {
+      "name": "Friend's ride: SJC ↔ Molly Tea",
+      "description": "One new shortcut edge. Watch several cells of the matrix get shorter at once.",
+      "addEdges": [{ "from": "SJC", "to": "ML", "weight": 13 }]
+    },
+    {
+      "name": "Hwy 85 closed",
+      "description": "No direct Molly Tea ↔ TP Tea drive. Floyd-Warshall finds the detour.",
+      "removeEdges": [["ML", "TP"]]
+    }
+  ]
+}

@@ -55,6 +55,8 @@ export function validateGraphFile(raw: unknown): string[] {
       const hasLat = n.lat !== undefined, hasLng = n.lng !== undefined;
       if (hasLat !== hasLng || (hasLat && (!isNum(n.lat) || !isNum(n.lng))))
         errors.push(`Node "${n.id}": "lat" and "lng" must both be numbers.`);
+      if (n.icon !== undefined && (typeof n.icon !== 'string' || !n.icon))
+        errors.push(`Node "${n.id}": "icon" must be an image path or URL (a string).`);
     });
   }
 

@@ -9,6 +9,11 @@ export interface GraphNode {
   /** Position for the map view. */
   lat?: number;
   lng?: number;
+  /**
+   * Optional image drawn inside the node circle instead of the id, e.g. a logo.
+   * A path like "logos/heytea.png" (a file in public/) or a full https:// URL.
+   */
+  icon?: string;
 }
 
 /** A single number, or one number per weight profile, e.g. { "am_peak": 40, "pm_peak": 25 }. */

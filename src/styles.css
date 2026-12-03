@@ -277,7 +277,7 @@ input[type='range'] { accent-color: var(--primary-strong); }
   transition: stroke 0.2s, fill 0.2s;
 }
 .node:hover circle { stroke: var(--accent); }
-.node text { pointer-events: none; }
+.node text, .node image { pointer-events: none; }
 .node-id, .node-tag { text-anchor: middle; }
 .node-id { fill: var(--text); font-weight: 700; }
 .node-label { fill: var(--text); font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
@@ -292,6 +292,9 @@ input[type='range'] { accent-color: var(--primary-strong); }
 }
 .node.is-query circle { stroke: var(--accent); stroke-width: 4; fill: color-mix(in srgb, var(--accent) 20%, var(--node)); }
 .node.is-draft circle { stroke: var(--k); stroke-dasharray: 5 4; stroke-width: 4; }
+/* Ring drawn over a node's icon: never filled (after the rules above, so it wins), only the
+   stroke follows the node's state, so the logo stays visible while highlighted. */
+.node circle.node-ring { fill: none; pointer-events: none; }
 
 /* ---------- Narration ---------- */
 .narration {

@@ -10,6 +10,7 @@ CS5800 final project.
 | 4-node step-by-step example | [?data=toy4](https://seraphimhuang.github.io/floyd-visualizer/?data=toy4) |
 | Bay Area commute on a map | [?data=bayarea7&view=map](https://seraphimhuang.github.io/floyd-visualizer/?data=bayarea7&view=map) |
 | Cute coin arbitrage (negative cycles) | [?data=cute-coins](https://seraphimhuang.github.io/floyd-visualizer/?data=cute-coins) |
+| South Bay milk tea tour on a map | [?data=milktea-southbay&view=map](https://seraphimhuang.github.io/floyd-visualizer/?data=milktea-southbay&view=map) |
 
 Any dataset in `data/` opens directly with `?data=<file name without .json>`. New datasets appear on
 the site a few minutes after their pull request is merged.
