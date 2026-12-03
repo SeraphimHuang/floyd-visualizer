@@ -27,7 +27,11 @@ Files that start with `_` (like `_template.json`) are skipped.
     //   Any units work for x/y (the view auto-fits); y grows downward.
     //   With neither, nodes are placed on a circle.
     { "id": "A", "label": "Alpha", "x": 0, "y": 0 },
-    { "id": "B", "x": 2, "y": 0 }
+    { "id": "B", "x": 2, "y": 0 },
+    // "icon" is optional: an image drawn inside the circle instead of the id (e.g. a logo).
+    //   Put the file in public/logos/ and write "logos/<file>", or use a full https:// URL.
+    //   Square images work best; they are cropped to a circle. The matrix still shows the id.
+    { "id": "C", "x": 1, "y": 1, "icon": "logos/my-logo.png" }
   ],
 
   "edges": [
