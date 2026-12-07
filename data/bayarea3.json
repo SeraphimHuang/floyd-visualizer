@@ -1,0 +1,36 @@
+{
+  "name": "Bay Area 3 cities (Fremont, San Mateo, San Francisco)",
+  "description": "Mario's trip from the slides: no direct Fremont ↔ San Francisco hop, so Floyd-Warshall fills it in through San Mateo. Same estimated times as the 7-city map.",
+  "directed": true,
+  "units": "min",
+  "weightProfiles": [
+    { "id": "am_peak", "label": "Morning peak" },
+    { "id": "pm_peak", "label": "Evening peak" },
+    { "id": "off_peak", "label": "Off-peak" }
+  ],
+  "nodes": [
+    { "id": "SF",  "label": "San Francisco", "lat": 37.7749, "lng": -122.4194, "x": 0.4, "y": 1.6 },
+    { "id": "SM",  "label": "San Mateo",     "lat": 37.5630, "lng": -122.3255, "x": 0.8, "y": 3.2 },
+    { "id": "FRE", "label": "Fremont",       "lat": 37.5485, "lng": -121.9886, "x": 3.4, "y": 3.0 }
+  ],
+  "edges": [
+    { "from": "SF",  "to": "SM",  "weight": { "am_peak": 25, "pm_peak": 40, "off_peak": 22 } },
+    { "from": "SM",  "to": "SF",  "weight": { "am_peak": 38, "pm_peak": 25, "off_peak": 22 } },
+    { "from": "SM",  "to": "FRE", "weight": { "am_peak": 28, "pm_peak": 50, "off_peak": 25 } },
+    { "from": "FRE", "to": "SM",  "weight": { "am_peak": 50, "pm_peak": 30, "off_peak": 25 } }
+  ],
+  "scenarios": [
+    {
+      "name": "San Mateo Bridge closed",
+      "description": "No Fremont ↔ San Mateo hop: Fremont and San Francisco can no longer reach each other.",
+      "removeEdges": [["FRE", "SM"], ["SM", "FRE"]]
+    },
+    {
+      "name": "Direct express FRE → SF (70 min)",
+      "description": "A new direct lane. In the morning 70 beats 50 + 38 = 88, so round SM keeps the 70.",
+      "addEdges": [
+        { "from": "FRE", "to": "SF", "weight": { "am_peak": 70, "pm_peak": 70, "off_peak": 70 } }
+      ]
+    }
+  ]
+}
