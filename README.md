@@ -7,6 +7,7 @@ CS5800 final project.
 
 | Demo | Link |
 | --- | --- |
+| 3-city example from the slides (FRE → SM → SF) | [?data=bayarea3](https://seraphimhuang.github.io/floyd-visualizer/?data=bayarea3) |
 | 4-node step-by-step example | [?data=toy4](https://seraphimhuang.github.io/floyd-visualizer/?data=toy4) |
 | Bay Area commute on a map | [?data=bayarea7&view=map](https://seraphimhuang.github.io/floyd-visualizer/?data=bayarea7&view=map) |
 | Cute coin arbitrage (negative cycles) | [?data=cute-coins](https://seraphimhuang.github.io/floyd-visualizer/?data=cute-coins) |
